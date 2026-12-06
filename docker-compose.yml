@@ -1,0 +1,40 @@
+name: my-vpn-config
+
+services:
+  vpn:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: my-vpn-config:local
+    container_name: my-vpn-config
+    restart: unless-stopped
+    network_mode: host
+    init: false
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      SERVER_IP: ${SERVER_IP:?SERVER_IP is required}
+      AWG_PORT: ${AWG_PORT:-51820}
+      HYSTERIA_PORT: ${HYSTERIA_PORT:-443}
+      NAIVE_PORT: ${NAIVE_PORT:-443}
+      WAN_INTERFACE: ${WAN_INTERFACE:?WAN_INTERFACE is required}
+      CLIENTS_UID: ${CLIENTS_UID:-0}
+      CLIENTS_GID: ${CLIENTS_GID:-0}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./data:/data
+      - ./clients:/clients
+    stop_grace_period: 25s
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/healthcheck.sh"]
+      interval: 20s
+      timeout: 8s
+      start_period: 30s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
