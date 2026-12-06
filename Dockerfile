@@ -54,8 +54,7 @@ RUN apt-get update \
 RUN set -eux; \
     case "${TARGETARCH}" in \
       amd64) asset='hysteria-linux-amd64'; expected='fc25edff9948708cb00a4ff01f3bccde677660aca050133bb1ad46c6860362d2' ;; \
-      arm64) asset='hysteria-linux-arm64'; expected='e7c52241299fe85aba11e9d36e85d8d88ddbb5799ac0e33d272219d20e313bab' ;; \
-      *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
+      *) echo "Unsupported architecture: ${TARGETARCH}; only amd64 is supported" >&2; exit 1 ;; \
     esac; \
     mkdir -p /out; \
     curl --retry 3 --retry-delay 2 -fsSL \
