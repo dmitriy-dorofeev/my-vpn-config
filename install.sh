@@ -275,7 +275,7 @@ cat <<EOF
 Команды для ЛОКАЛЬНОГО компьютера:
 
 Скачать всю папку clients:
-  scp ${scp_port_option[*]} $ADMIN_USER@$SERVER_IP:$APP_DIR/clients .
+  scp -r ${scp_port_option[*]} $ADMIN_USER@$SERVER_IP:$APP_DIR/clients .
 
 Скачать только QR AmneziaWG:
   scp ${scp_port_option[*]} $ADMIN_USER@$SERVER_IP:$APP_DIR/clients/qr/amneziawg.png .
