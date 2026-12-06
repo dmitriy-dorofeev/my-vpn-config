@@ -1,0 +1,15 @@
+# Runtime state and secrets
+/data/
+/clients/
+.env
+.install-state
+
+# Local test output
+/test-output/
+*.log
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
