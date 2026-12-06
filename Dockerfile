@@ -15,7 +15,7 @@ RUN git clone --depth 1 --branch "${AWG_GO_VERSION}" \
 FROM ${DEBIAN_IMAGE} AS amneziawg-tools-build
 ARG AWG_TOOLS_VERSION=v3.1.20260812
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl gcc make \
+    && apt-get install -y --no-install-recommends ca-certificates curl gcc libc6-dev make \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 RUN curl --retry 3 --retry-delay 2 -fsSL \
