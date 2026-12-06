@@ -35,8 +35,8 @@ fi
 source /etc/os-release
 [[ ${ID:-} == ubuntu ]] || fail "Установщик рассчитан на чистую Ubuntu. Обнаружено: ${PRETTY_NAME:-unknown}"
 case $(dpkg --print-architecture) in
-    amd64|arm64) ;;
-    *) fail "Поддерживаются только amd64 и arm64" ;;
+    amd64) ;;
+    *) fail "Поддерживается только amd64 (x86_64)" ;;
 esac
 
 for command_name in apt-get curl ip ss; do
