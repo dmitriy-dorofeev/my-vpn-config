@@ -1,0 +1,63 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Check shell scripts
+        run: shellcheck -x install.sh uninstall.sh container/*.sh
+
+  integration:
+    needs: shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the complete installer on Ubuntu
+        run: |
+          sudo SERVER_IP=127.0.0.1 AWG_PORT=51820 HYSTERIA_PORT=8443 NAIVE_PORT=8443 bash install.sh
+      - name: Verify generated files and unprivileged read access
+        run: |
+          sudo test -s /opt/my-vpn-config/clients/qr/amneziawg.png
+          sudo test -s /opt/my-vpn-config/clients/qr/hysteria2.png
+          sudo test -s /opt/my-vpn-config/clients/qr/naiveproxy.png
+          sudo -u "$USER" test -r /opt/my-vpn-config/clients/qr/amneziawg.png
+          test "$(stat -c '%a' /opt/my-vpn-config/clients)" = 700
+          test "$(stat -c '%a' /opt/my-vpn-config/clients/credentials.txt)" = 600
+      - name: Verify complete uninstall
+        run: |
+          sudo bash /opt/my-vpn-config/uninstall.sh --yes
+          test ! -e /opt/my-vpn-config
+          ! docker image inspect my-vpn-config:local >/dev/null 2>&1
+
+  image:
+    needs: shellcheck
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [linux/amd64, linux/arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Build ${{ matrix.platform }}
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: ${{ matrix.platform }}
+          push: false
+          tags: my-vpn-config:ci
+          cache-from: type=gha,scope=${{ matrix.platform }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.platform }}
