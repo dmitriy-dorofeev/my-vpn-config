@@ -5,7 +5,7 @@
 ## Что понадобится
 
 - Чистая Ubuntu с публичным IPv4.
-- Архитектура `amd64` (x86_64) или `arm64` (aarch64).
+- Архитектура `amd64` (x86_64). ARM64 не поддерживается.
 - Пользователь с `sudo`.
 - Рекомендуется не менее 2 ГБ RAM для первой сборки образа.
 - Открытые порты на фаерволе облачного провайдера:
@@ -323,7 +323,7 @@ sysctl net.ipv4.ip_forward
 | Caddy + Naive forwardproxy | `v2.11.7-naive2` |
 | Базовый образ | Ubuntu 24.04 |
 
-Для Hysteria2 в Dockerfile проверяются SHA256 официальных бинарников `amd64` и `arm64`. AmneziaWG и Naive Caddy собираются из закреплённых исходников; Naive Caddy использует официальные патчи forwardproxy.
+Для Hysteria2 в Dockerfile проверяется SHA256 официального бинарника `amd64`. AmneziaWG и Naive Caddy собираются из закреплённых исходников; Naive Caddy использует официальные патчи forwardproxy.
 
 ## Безопасность
 
@@ -343,4 +343,4 @@ GitHub Actions выполняет:
 - полный запуск `install.sh` на Ubuntu с проверкой healthcheck и прав доступа;
 - генерацию и наличие всех QR-кодов;
 - полное удаление через `uninstall.sh`;
-- сборку образов `linux/amd64` и `linux/arm64`.
+- сборку образа `linux/amd64`.
