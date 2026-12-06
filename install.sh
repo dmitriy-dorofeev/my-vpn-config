@@ -157,7 +157,8 @@ if ! docker ps -a --format '{{.Names}}' | grep -qx "$APP_NAME"; then
 fi
 
 log "Подготавливаю $APP_DIR"
-install -d -m 700 -o root -g root "$APP_DIR" "$APP_DIR/data"
+install -d -m 755 -o root -g root "$APP_DIR"
+install -d -m 700 -o root -g root "$APP_DIR/data"
 install -d -m 700 -o "$CLIENTS_UID" -g "$CLIENTS_GID" "$APP_DIR/clients"
 
 if [[ $SOURCE_DIR != "$APP_DIR" ]]; then
