@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.dockerignore
+.env
+.install-state
+data
+clients
+test-output
+README.md
+install.sh
+uninstall.sh
