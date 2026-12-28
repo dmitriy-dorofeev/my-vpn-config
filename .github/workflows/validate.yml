@@ -17,7 +17,7 @@ jobs:
       - name: Install ShellCheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: Check shell scripts
-        run: shellcheck -x install.sh uninstall.sh container/*.sh
+        run: shellcheck -x install.sh uninstall.sh install-relay.sh uninstall-relay.sh container/*.sh relay/*.sh tests/*.sh
 
   integration:
     needs: shellcheck
@@ -40,6 +40,14 @@ jobs:
           sudo bash /opt/my-vpn-config/uninstall.sh --yes
           test ! -e /opt/my-vpn-config
           ! docker image inspect my-vpn-config:local >/dev/null 2>&1
+
+  relay:
+    needs: shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test UDP and TCP forwarding through the entry relay
+        run: docker run --rm --privileged -v "$PWD:/src:ro" -w /src ubuntu:24.04 bash tests/relay-integration.sh
 
   image:
     needs: shellcheck

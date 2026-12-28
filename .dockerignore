@@ -10,3 +10,7 @@ test-output
 README.md
 install.sh
 uninstall.sh
+install-relay.sh
+uninstall-relay.sh
+relay
+tests
